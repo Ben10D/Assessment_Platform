@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Test Analysis Dashboard</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background:#f4f6f9;
+  margin:0;
+}
+.container { padding:20px; }
+
+/* ===== TOP PERFORMANCE CARDS ===== */
+.top-cards {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:15px;
+}
+.perf-card {
+  background:white;
+  padding:18px;
+  border-radius:14px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+.perf-card h2 {
+  margin:0;
+  font-size:22px;
+}
+.perf-card p {
+  margin:6px 0 0;
+  color:#475569;
+  font-size:14px;
+}
+.perf-card span {
+  font-size:13px;
+  color:#64748b;
+}
+
+/* ===== TABLE ===== */
+.table-box {
+  background:white;
+  margin-top:25px;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+}
+th, td {
+  padding:10px;
+  border-bottom:1px solid #e5e7eb;
+  text-align:center;
+}
+th {
+  background:#f1f5f9;
+  font-size:14px;
+}
+
+/* ===== WEAK AREA ===== */
+.weak-wrapper {
+  margin-top:30px;
+  display:grid;
+  grid-template-columns:3fr 1.2fr;
+  gap:20px;
+}
+.weak-cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.weak-card {
+  background:white;
+  padding:22px;
+  border-radius:16px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+.weak-card h3 { margin:0; }
+.weak-card p { color:#475569; margin-top:8px; }
+.weak-card ul {
+  margin-top:10px;
+  padding-left:18px;
+  color:#475569;
+  font-size:14px;
+}
+.weak-card li {
+  margin-bottom:6px;
+}
+
+/* ===== ACTION CARDS ===== */
+.actions {
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.action {
+  padding:22px;
+  border-radius:18px;
+  color:white;
+}
+.action.primary {
+  background:linear-gradient(135deg,#1e40af,#2563eb);
+}
+.action.secondary {
+  background:linear-gradient(135deg,#0f766e,#14b8a6);
+}
+.action button {
+  margin-top:12px;
+  padding:10px 14px;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* ===== YOU VS OTHERS ===== */
+.compare {
+  margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- TOP PERFORMANCE -->
+<div class="top-cards">
+  <div class="perf-card">
+    <h2>150 / 200</h2>
+    <p>Your Final Score</p>
+    <span>Strong overall performance</span>
+  </div>
+  <div class="perf-card">
+    <h2>1557</h2>
+    <p>Your Rank</p>
+    <span>Out of 20,000 candidates</span>
+  </div>
+  <div class="perf-card">
+    <h2>90%</h2>
+    <p>Accuracy</p>
+    <span>Very few careless errors</span>
+  </div>
+  <div class="perf-card">
+    <h2>83%</h2>
+    <p>Attempt Rate</p>
+    <span>Good question coverage</span>
+  </div>
+  <div class="perf-card">
+    <h2>85.50</h2>
+    <p>Percentile</p>
+    <span>Better than most candidates</span>
+  </div>
+</div>
+
+<!-- SCORE TABLE -->
+<div class="table-box">
+<h3>Section-wise Performance</h3>
+<table>
+<tr>
+<th>Section</th><th>Attempts</th><th>Right</th>
+<th>Wrong</th><th>Unattempted</th><th>Time (min)</th>
+</tr>
+<tr><td>Maths</td><td>24</td><td>23</td><td>1</td><td>1</td><td>25</td></tr>
+<tr><td>Reasoning</td><td>24</td><td>23</td><td>1</td><td>1</td><td>15</td></tr>
+<tr><td>GK</td><td>15</td><td>12</td><td>3</td><td>10</td><td>8</td></tr>
+<tr><td>English</td><td>24</td><td>19</td><td>5</td><td>1</td><td>12</td></tr>
+<tr style="font-weight:bold;background:#f8fafc">
+<td>Overall</td><td>87</td><td>77</td><td>10</td><td>13</td><td>60</td>
+</tr>
+</table>
+</div>
+
+<!-- WEAK AREA + ACTION -->
+<div class="weak-wrapper">
+
+  <div class="weak-cards">
+    <div class="weak-card">
+      <h3>❌ Wrong Answers</h3>
+      <p>Conceptual gaps & careless mistakes detected</p>
+      <ul>
+        <li>Geometry</li>
+        <li>Analytical Reasoning</li>
+        <li>Vocab (Idioms, OWS)</li>
+        <li>Subject Verb Agreement</li>
+        <li>Narration</li>
+        <li>RC (PQRS)</li>
+        <li>Modern History</li>
+        <li>Static GK (Dances)</li>
+        <li>Geography (Soils)</li>
+      </ul>
+    </div>
+
+    <div class="weak-card">
+      <h3>⏱ Time Management</h3>
+      <p>You took more time than average here</p>
+      <ul>
+        <li>Geometry</li>
+        <li>Algebra</li>
+        <li>Trigonometry</li>
+        <li>Time Speed & Distance</li>
+        <li>Seating Arrangement</li>
+        <li>Number Series</li>
+      </ul>
+    </div>
+
+    <div class="weak-card">
+      <h3>⚠️ Unattempted Questions</h3>
+      <p>Skipped due to low confidence or time pressure</p>
+      <ul>
+        <li>Geometry</li>
+        <li>Analytical Reasoning</li>
+        <li>Grammar Rules</li>
+        <li>Biology</li>
+        <li>Physics</li>
+        <li>Chemistry</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="actions">
+    <div class="action primary">
+      <h3>Fix It Now 🚀 — <span style="font-weight:normal;">Your weak area</span></h3>
+      <p>30 Questions · 30 Minutes</p>
+      <button>Start Weak Area Practice</button>
+    </div>
+
+    <div class="action secondary">
+      <h3>Learn Smart 📘 — <span style="font-weight:normal;">Where you’re lagging</span></h3>
+      <p>Quick theory & best solutions</p>
+      <button onclick="location.href='theory.html'">View Learning Plan</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- YOU VS OTHERS -->
+<div class="table-box compare">
+<h3>You vs Other Candidates</h3>
+<table>
+<tr>
+<th>Candidate</th><th>Score</th><th>Attempts</th><th>Right/Wrong</th><th>Time</th>
+</tr>
+<tr><td>You</td><td>149</td><td>87</td><td>77/10</td><td>60</td></tr>
+<tr><td>Average</td><td>128</td><td>79</td><td>67/12</td><td>58</td></tr>
+<tr><td>Topper</td><td>181</td><td>98</td><td>92/6</td><td>52</td></tr>
+</table>
+</div>
+
+</div>
+</body>
+</html>

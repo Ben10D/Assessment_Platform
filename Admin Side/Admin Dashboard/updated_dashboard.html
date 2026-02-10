@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Segoe UI, sans-serif; }
+body { background: #f4f6f9; }
+
+.admin-container { display: flex; height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #1e1e2f;
+  color: #fff;
+  padding: 20px;
+}
+.logo { text-align: center; color: #4fc3f7; margin-bottom: 30px; }
+.sidebar ul { list-style: none; }
+.sidebar li {
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.sidebar li.active, .sidebar li:hover {
+  background: #4fc3f7;
+  color: #000;
+}
+
+/* Content */
+.content { flex: 1; padding: 30px; overflow-y: auto; }
+.section { display: none; }
+.section.active { display: block; }
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin: 20px 0;
+}
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.card h3 { margin-bottom: 10px; color: #333; }
+
+/* Form Elements */
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+textarea { min-height: 120px; }
+
+/* Question Creator */
+.question-editor {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.editor-box, .config-box {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.preview { background: #ffc107; }
+.delete { background: #dc3545; color: #fff; }
+.create { background: #28a745; color: #fff; }
+</style>
+</head>
+
+<body>
+
+<div class="admin-container">
+  <aside class="sidebar">
+    <h2 class="logo">Admin Panel</h2>
+    <ul>
+      <li onclick="showSection('home',this)">📊 Dashboard</li>
+      <li class="active" onclick="showSection('questionBank',this)">📚 Question Bank</li>
+      <li onclick="showSection('tests',this)">📝 Tests</li>
+      <li onclick="showSection('candidates',this)">👥 Candidates</li>
+      <li onclick="showSection('users',this)">⚙️ Users & Settings</li>
+      <li onclick="showSection('analytics',this)">📈 Analytics</li>
+    </ul>
+  </aside>
+
+  <main class="content">
+
+    <!-- QUESTION BANK -->
+    <section id="questionBank" class="section active">
+      <h1>Question Bank</h1>
+
+      <!-- Cards -->
+      <div class="cards">
+
+        <!-- Create Skills -->
+        <div class="card">
+          <h3>Create Skills</h3>
+          <input placeholder="Skill (e.g. Aptitude)">
+          <input placeholder="Subject Area (e.g. Arithmetic)">
+          <input placeholder="Subject (e.g. Time & Work)">
+          <button class="create">Save</button>
+        </div>
+
+        <!-- Manage Questions -->
+        <div class="card">
+          <h3>Manage Questions</h3>
+          <select><option>Skill</option></select>
+          <select><option>Subject Area</option></select>
+          <select><option>Subject</option></select>
+          <select><option>Sub-topic</option></select>
+          <button class="preview">Apply Filter</button>
+        </div>
+
+        <!-- Create Questions Intro -->
+        <div class="card">
+          <h3>Create Questions</h3>
+          <p>Create new questions with structured taxonomy and difficulty.</p>
+        </div>
+
+      </div>
+
+      <!-- Create Question Section -->
+      <div class="question-editor">
+
+        <!-- Left Editor -->
+        <div class="editor-box">
+          <h3>Question</h3>
+          <textarea placeholder="Enter question (HTML supported)"></textarea>
+
+          <h3>Solution</h3>
+          <textarea placeholder="Enter solution (HTML supported)"></textarea>
+
+          <div class="action-buttons">
+            <button class="preview">Preview</button>
+            <button class="delete">Delete</button>
+            <button class="create">Create</button>
+          </div>
+        </div>
+
+        <!-- Right Config -->
+        <div class="config-box">
+          <h3>Configuration</h3>
+          <select><option>Skill</option></select>
+          <select><option>Subject Area</option></select>
+          <select><option>Subject</option></select>
+          <select><option>Sub-topic</option></select>
+          <select>
+            <option>Difficulty Level</option>
+            <option>Easy</option>
+            <option>Medium</option>
+            <option>High</option>
+          </select>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.sidebar li').forEach(li => li.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+
+</body>
+</html>

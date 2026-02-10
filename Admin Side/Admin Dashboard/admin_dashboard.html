@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="admin-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2 class="logo">Admin Panel</h2>
+    <ul>
+      <li class="active" onclick="showSection('home')">📊 Dashboard</li>
+      <li onclick="showSection('questionBank')">📚 Question Bank</li>
+      <li onclick="showSection('tests')">📝 Tests</li>
+      <li onclick="showSection('candidates')">👥 Candidates</li>
+      <li onclick="showSection('users')">⚙️ Users & Settings</li>
+      <li onclick="showSection('analytics')">📈 Analytics</li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- Dashboard Home -->
+    <section id="home" class="section active">
+      <h1>Dashboard Overview</h1>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Total Tests</h3>
+          <p id="totalTests">24</p>
+        </div>
+        <div class="card">
+          <h3>Total Candidates</h3>
+          <p id="totalCandidates">1,240</p>
+        </div>
+        <div class="card">
+          <h3>Total Questions</h3>
+          <p id="totalQuestions">3,560</p>
+        </div>
+        <div class="card">
+          <h3>New Candidates (5 Days)</h3>
+          <p id="newCandidates">128</p>
+        </div>
+        <div class="card">
+          <h3>Active Tests</h3>
+          <p>12</p>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <h2>Active Users (Last 5 Days)</h2>
+        <canvas id="activeUsersChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Other Sections -->
+    <section id="questionBank" class="section">
+      <h1>Question Bank</h1>
+      <p>Manage questions here.</p>
+    </section>
+
+    <section id="tests" class="section">
+      <h1>Tests</h1>
+      <p>Create & manage tests here.</p>
+    </section>
+
+    <section id="candidates" class="section">
+      <h1>Candidates</h1>
+      <p>Candidate list & performance.</p>
+    </section>
+
+    <section id="users" class="section">
+      <h1>Users & Settings</h1>
+      <p>Admin users, roles & system settings.</p>
+    </section>
+
+    <section id="analytics" class="section">
+      <h1>Analytics</h1>
+      <p>Advanced analytics & reports.</p>
+    </section>
+
+  </main>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>

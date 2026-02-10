@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin – Create Test Wizard</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f4f6f9;
+}
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:24px;
+}
+h1{margin-bottom:10px;}
+.stepper{
+  display:flex;
+  gap:12px;
+  margin-bottom:25px;
+}
+.step{
+  flex:1;
+  padding:10px;
+  text-align:center;
+  border-radius:10px;
+  background:#e5e7eb;
+  font-weight:bold;
+}
+.step.active{
+  background:#2563eb;
+  color:white;
+}
+
+.card{
+  background:white;
+  border-radius:16px;
+  padding:22px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+  margin-bottom:20px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+}
+input, select, textarea{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #cbd5e1;
+}
+textarea{resize:none;}
+
+.buttons{
+  display:flex;
+  justify-content:space-between;
+  margin-top:20px;
+}
+button{
+  padding:10px 18px;
+  border:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.next{background:#2563eb;color:white;}
+.back{background:#e5e7eb;}
+.publish{background:#16a34a;color:white;}
+.draft{background:#f59e0b;color:white;}
+
+.hidden{display:none;}
+
+/* Table */
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+th, td{
+  padding:10px;
+  border-bottom:1px solid #e5e7eb;
+}
+th{background:#f1f5f9;}
+.tag{
+  padding:3px 8px;
+  border-radius:10px;
+  font-size:12px;
+}
+.easy{background:#dcfce7;color:#166534;}
+.medium{background:#fef9c3;color:#854d0e;}
+.hard{background:#fee2e2;color:#991b1b;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Create New Test</h1>
+
+<!-- STEPPER -->
+<div class="stepper">
+  <div class="step active" id="s1">1. Test Details</div>
+  <div class="step" id="s2">2. Sections</div>
+  <div class="step" id="s3">3. Questions</div>
+  <div class="step" id="s4">4. Preview</div>
+</div>
+
+<!-- STEP 1 -->
+<div class="card" id="step1">
+  <h3>Test Basic Details</h3>
+  <div class="grid">
+    <input placeholder="Test Name">
+    <select><option>Skill</option><option>Aptitude</option></select>
+    <select><option>Subject Area</option></select>
+    <select><option>Subject</option></select>
+    <select><option>Sub-topic (optional)</option></select>
+    <select>
+      <option>Test Type</option>
+      <option>Full Mock</option>
+      <option>Sectional</option>
+      <option>Topic-wise</option>
+    </select>
+    <input placeholder="Total Duration (minutes)">
+  </div>
+  <textarea rows="4" placeholder="Test Instructions"></textarea>
+</div>
+
+<!-- STEP 2 -->
+<div class="card hidden" id="step2">
+  <h3>Sections & Timers</h3>
+  <label><input type="checkbox"> Use single overall timer</label><br><br>
+
+  <table>
+    <tr><th>Section</th><th>Questions</th><th>Time (min)</th></tr>
+    <tr><td>Aptitude</td><td>25</td><td>15</td></tr>
+    <tr><td>Reasoning</td><td>25</td><td>15</td></tr>
+    <tr><td>GK</td><td>25</td><td>15</td></tr>
+    <tr><td>English</td><td>25</td><td>15</td></tr>
+  </table>
+</div>
+
+<!-- STEP 3 -->
+<div class="card hidden" id="step3">
+  <h3>Select Questions</h3>
+
+  <div class="grid">
+    <select><option>Skill</option></select>
+    <select><option>Sub-topic</option></select>
+    <select><option>Difficulty</option></select>
+    <select><option>Status</option></select>
+  </div><br>
+
+  <table>
+    <tr>
+      <th>Select</th>
+      <th>Question</th>
+      <th>Difficulty</th>
+    </tr>
+    <tr>
+      <td><input type="checkbox"></td>
+      <td>What is 20% of 150?</td>
+      <td><span class="tag easy">Easy</span></td>
+    </tr>
+    <tr>
+      <td><input type="checkbox"></td>
+      <td>If A:B = 2:3, find A+B?</td>
+      <td><span class="tag medium">Medium</span></td>
+    </tr>
+    <tr>
+      <td><input type="checkbox"></td>
+      <td>Complex percentage-based population question</td>
+      <td><span class="tag hard">Hard</span></td>
+    </tr>
+  </table>
+</div>
+
+<!-- STEP 4 -->
+<div class="card hidden" id="step4">
+  <h3>Preview & Publish</h3>
+  <p><b>Test:</b> SSC CGL Full Mock</p>
+  <p><b>Sections:</b> 4 | <b>Total Questions:</b> 100</p>
+  <p><b>Duration:</b> 60 minutes</p>
+</div>
+
+<!-- NAV BUTTONS -->
+<div class="buttons">
+  <button class="back" onclick="prev()">Back</button>
+  <button class="next" onclick="next()">Next</button>
+</div>
+
+</div>
+
+<script>
+let current = 1;
+function showStep(n){
+  for(let i=1;i<=4;i++){
+    document.getElementById("step"+i).classList.add("hidden");
+    document.getElementById("s"+i).classList.remove("active");
+  }
+  document.getElementById("step"+n).classList.remove("hidden");
+  document.getElementById("s"+n).classList.add("active");
+}
+function next(){
+  if(current<4){ current++; showStep(current); }
+}
+function prev(){
+  if(current>1){ current--; showStep(current); }
+}
+</script>
+
+</body>
+</html>

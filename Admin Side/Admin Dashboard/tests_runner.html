@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Candidate Test Runner</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f4f6f9;
+}
+header{
+  position:sticky;
+  top:0;
+  background:#1e293b;
+  color:white;
+  padding:14px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.timer-box{display:flex;align-items:center;gap:12px;}
+.timer{font-size:18px;font-weight:bold;}
+.resume{
+  background:#22c55e;border:none;padding:6px 10px;
+  border-radius:6px;font-weight:bold;cursor:pointer;
+}
+
+.container{
+  display:grid;
+  grid-template-columns:270px 1fr;
+  height:calc(100vh - 60px);
+}
+
+/* SIDEBAR */
+.sidebar{
+  background:white;
+  padding:15px;
+  border-right:1px solid #e5e7eb;
+}
+.section-tabs button{
+  width:100%;padding:10px;margin-bottom:6px;
+  border:none;border-radius:8px;cursor:pointer;
+  background:#e5e7eb;font-weight:bold;
+}
+.section-tabs button.active{background:#2563eb;color:white;}
+
+.q-grid{
+  margin-top:12px;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+}
+.q-btn{
+  padding:8px;border-radius:6px;
+  font-size:13px;text-align:center;cursor:pointer;
+}
+
+
+.not-visited{background:#e5e7eb;}
+.answered{background:#22c55e;color:white;}
+.unanswered{background:#ef4444;color:white;}
+.review_answered{background:#facc15;}
+.review_unanswered{background:#8b5cf6;color:white;}
+
+/* STATS CARD */
+.stats-card{
+  margin-top:16px;padding:12px;border-radius:12px;
+  background:#f8fafc;box-shadow:0 2px 6px rgba(0,0,0,.08);
+  font-size:14px;
+}
+.stats-row{
+  display:flex;justify-content:space-between;
+  margin:6px 0;font-weight:bold;
+}
+.green{color:black;}
+.red{color:black;}
+.yellow{color:black;}
+.violet{color:black;}
+
+.submit{
+  margin-top:14px;width:100%;padding:12px;
+  border:none;border-radius:10px;
+  background:#dc2626;color:white;
+  font-weight:bold;cursor:pointer;
+}
+
+/* MAIN */
+.main{padding:20px;}
+.question-box{
+  background:white;padding:22px;border-radius:14px;
+  box-shadow:0 4px 10px rgba(0,0,0,.08);
+}
+.options label{
+  display:block;padding:12px;margin:8px 0;
+  border:1px solid #cbd5e1;border-radius:8px;cursor:pointer;
+}
+.actions{
+  margin-top:20px;display:flex;gap:10px;
+}
+button{
+  padding:10px 14px;border:none;border-radius:8px;
+  cursor:pointer;font-weight:bold;
+}
+.save{background:#2563eb;color:white;}
+.review-btn{background:#facc15;}
+.clear{background:#e5e7eb;}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div>SSC CGL – Full Length Mock Test</div>
+  <div class="timer-box">
+    <div class="timer" id="timer">60:00</div>
+    <button class="resume">Resume Test</button>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+  <div class="section-tabs">
+    <button class="active" onclick="switchSection(0)">Aptitude</button>
+    <button onclick="switchSection(1)">Reasoning</button>
+    <button onclick="switchSection(2)">General Awareness</button>
+    <button onclick="switchSection(3)">English</button>
+  </div>
+
+  <div class="q-grid" id="qGrid"></div>
+
+  <div class="stats-card">
+    <div class="stats-row green">Answered <span id="answered">0</span></div>
+    <div class="stats-row red">Attempted (Unanswered) <span id="attempted">0</span></div>
+    <div class="stats-row yellow">Marked & Answered <span id="reviewAnswered">0</span></div>
+    <div class="stats-row violet">Marked & Unanswered <span id="reviewUnanswered">0</span></div>
+    <div class="stats-row">Unattempted <span id="unattempted">100</span></div>
+  </div>
+
+  <button class="submit" onclick="submitTest()">Submit Test</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="question-box">
+    <h3 id="qText"></h3>
+    <div class="options" id="options"></div>
+
+    <div class="actions">
+      <button class="save" onclick="saveAnswer()">Save & Next</button>
+      <button class="review-btn" onclick="markReview()">Marked for Review & Next</button>
+      <button class="clear" onclick="clearAnswer()">Clear Response</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const STORAGE_KEY="ssc_test_state";
+const sections=["Aptitude","Reasoning","General Awareness","English"];
+let currentSection=0,currentQ=0,selectedOptionIndex=null;
+
+const questions=[[],[],[],[]];
+sections.forEach((s,si)=>{
+  for(let i=1;i<=25;i++){
+    questions[si].push({
+      q:`${s} Question ${i}: Demo question?`,
+      opts:["Option A","Option B","Option C","Option D"]
+    });
+  }
+});
+
+let status=Array(4).fill().map(()=>Array(25).fill("not-visited"));
+
+function saveState(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({
+    status,currentSection,currentQ,selectedOptionIndex
+  }));
+}
+function loadState(){
+  let d=JSON.parse(localStorage.getItem(STORAGE_KEY));
+  if(!d) return false;
+  status=d.status;currentSection=d.currentSection;
+  currentQ=d.currentQ;selectedOptionIndex=d.selectedOptionIndex;
+  return true;
+}
+
+function updateStats(){
+  let f=status.flat();
+  answered.innerText=f.filter(s=>s==="answered").length;
+  attempted.innerText=f.filter(s=>s==="unanswered").length;
+  reviewAnswered.innerText=f.filter(s=>s==="review_answered").length;
+  reviewUnanswered.innerText=f.filter(s=>s==="review_unanswered").length;
+  unattempted.innerText=f.filter(s=>s==="not-visited").length;
+}
+
+function renderGrid(){
+  qGrid.innerHTML="";
+  for(let i=0;i<25;i++){
+    let d=document.createElement("div");
+    d.className=`q-btn ${status[currentSection][i]}`;
+    d.innerText=i+1;
+    d.onclick=()=>jump(i);
+    qGrid.appendChild(d);
+  }
+  updateStats();
+}
+
+function renderQuestion(){
+  let q=questions[currentSection][currentQ];
+  qText.innerText=`Q${currentQ+1}. ${q.q}`;
+  options.innerHTML=q.opts.map((o,i)=>`
+    <label>
+      <input type="radio" name="opt"
+      ${i===selectedOptionIndex?"checked":""}
+      onclick="selectOption(this)">
+      ${o}
+    </label>`).join("");
+}
+
+function selectOption(el){
+  let radios=[...document.querySelectorAll("input[name='opt']")];
+  let idx=radios.indexOf(el);
+  if(selectedOptionIndex===idx){
+    el.checked=false;selectedOptionIndex=null;
+    status[currentSection][currentQ]="unanswered";
+  }else selectedOptionIndex=idx;
+  saveState();renderGrid();
+}
+
+function nextQuestion(){
+  if(currentQ<24) currentQ++;
+  else if(currentSection<3){switchSection(currentSection+1);return;}
+  renderQuestion();renderGrid();
+}
+
+function saveAnswer(){
+  status[currentSection][currentQ]=selectedOptionIndex!==null?"answered":"unanswered";
+  selectedOptionIndex=null;saveState();nextQuestion();
+}
+
+function markReview(){
+  status[currentSection][currentQ]=selectedOptionIndex!==null?"review_answered":"review_unanswered";
+  selectedOptionIndex=null;saveState();nextQuestion();
+}
+
+function clearAnswer(){
+  document.querySelectorAll("input[name='opt']").forEach(r=>r.checked=false);
+  selectedOptionIndex=null;
+  status[currentSection][currentQ]="unanswered";
+  saveState();renderGrid();
+}
+
+function jump(i){
+  currentQ=i;selectedOptionIndex=null;
+  saveState();renderQuestion();
+}
+
+function switchSection(s){
+  document.querySelectorAll(".section-tabs button")
+    .forEach((b,i)=>b.classList.toggle("active",i===s));
+  currentSection=s;currentQ=0;selectedOptionIndex=null;
+  saveState();renderGrid();renderQuestion();
+}
+
+function submitTest(){
+  localStorage.removeItem(STORAGE_KEY);
+  alert("Test submitted! Redirecting to Analysis Dashboard...");
+}
+
+document.querySelector(".resume").onclick=()=>{
+  if(loadState()){switchSection(currentSection);}
+  else alert("No saved test found");
+};
+
+/* TIMER */
+let time=3600;
+setInterval(()=>{
+  time--;
+  let m=Math.floor(time/60),s=time%60;
+  timer.innerText=`${m}:${s.toString().padStart(2,"0")}`;
+  if(time<=0) submitTest();
+},1000);
+
+if(loadState()) switchSection(currentSection);
+else {renderGrid();renderQuestion();}
+</script>
+
+</body>
+</html>
